@@ -3,3 +3,4 @@ numpy
 notebook
 pyspark==4.0.1
 apache-sedona
+dbt-snowflake

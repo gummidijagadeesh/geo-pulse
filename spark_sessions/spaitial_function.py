@@ -2,9 +2,10 @@ import os
 import sys
 from pathlib import Path
 from dotenv import load_dotenv
-from pyspark.sql import SparkSession
+from pyspark.sql import functions as F
 from sedona.spark import SedonaContext
 from pyspark.sql.functions import expr
+
 
 
 
@@ -104,11 +105,19 @@ interact_data = spark.sql("""select
                     gp.timestamp
                     from store_catchment s
                     inner join gps_ping gp
-                    on st_Contains(st_GeomFromWKT(s.catchment_wkt),ST_GeomFromGeoJSON(gp.location))""")
+                    on st_Contains(st_GeomFromWKT(s.catchment_wkt),
+                    st_transform(ST_point(gp.longitude,gp.latitude),'EPSG:4326', 'EPSG:32644'))""")
 
 interact_data.show(5, truncate=False)
 
+interact_data.write\
+.format("snowflake")\
+.options(**sf_options)\
+.option("dbtable","staging_data.interact_data_with_catchment")\
+.mode("overwrite").save()
 
+
+interact_data.groupBy("store_id").agg(F.countDistinct("device_id").alias("unique_visitors")).show()
 spark.sql("""
     SELECT
         store_id,
@@ -127,3 +136,4 @@ spark.sql("""
 
 print("Stores:", store_catchment.count())
 print("GPS pings:", gps_ping.count())
+print("intract_data:", interact_data.count())
