@@ -1,0 +1,7 @@
+sources:
+  - name: geo_pulse
+    database: GEO_PULSE_DB
+    schema: STAGING_DATA
+    tables:
+      - name: STORE_CATCHMENT
+      - name: INTERACT_DATA_WITH_CATCHMENT
