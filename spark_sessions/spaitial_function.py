@@ -110,7 +110,11 @@ interact_data = spark.sql("""select
 
 interact_data.show(5, truncate=False)
 
-interact_data.write\
+
+hourly_visit=interact_data.withColumn("hourly",
+                    F.date_trunc("hour",F.col("timestamp")))
+
+hourly_visit.write\
 .format("snowflake")\
 .options(**sf_options)\
 .option("dbtable","staging_data.interact_data_with_catchment")\

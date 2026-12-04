@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_store
+
+    columns:
+    - name: store_id
+      data_tests:
+        - unique
+        - not_null
+
+    - name: latitude
+      data_tests: 
+        - not_null
+    
+    - name: longitude
+      data_tests:
+        - not_null
+    
+    - name: city
+      data_tests:
+        - not_null
+    
+    - name: location
+      data_tests:
+        - not_null
+
+
+  - name: stg_gps_ping
+
+    columns:
+      - name: ping_id
+        data_tests:
+          - not_null
+      
+      - name: device_id
+        data_tests:
+          - not_null
+      
+      - name: latitude
+        data_tests:
+          - not_null
+      
+      - name: longitude
+        data_tests:
+          - not_null
+      
+      - name: timestamp
+        data_tests:
+          - not_null
+      
+      - name: speed
+        data_tests:
+          - not_null
+      
+      - name: city
+        data_tests:
+          - not_null
+
+      - name: movement
+        data_tests:
+          - not_null
+      
+      - name: location 
+        data_tests: 
+          - not_null
+
+    

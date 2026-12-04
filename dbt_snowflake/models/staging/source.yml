@@ -1,7 +1,15 @@
 sources:
-  - name: geo_pulse
+  - name: raw_data
+    database: GEO_PULSE_DB
+    schema: RAW_DATA
+    tables:
+      - name: gps_pings
+      - name: store_data
+
+  - name: staging_data
     database: GEO_PULSE_DB
     schema: STAGING_DATA
     tables:
-      - name: STORE_CATCHMENT
       - name: INTERACT_DATA_WITH_CATCHMENT
+      - name: STORE_CATCHMENT
+
