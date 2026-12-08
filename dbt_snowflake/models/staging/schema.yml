@@ -65,4 +65,55 @@ models:
         data_tests: 
           - not_null
 
-    
+  - name: stg_store_catchment
+
+    columns:
+      - name: store_id
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: latitude
+        data_tests:
+          - not_null
+      
+      - name: longitude
+        data_test:
+          - not_null
+      
+      - name: city
+        data_tests:
+          - not_null
+      
+      - name: location 
+        data_tests:
+          - not_null
+      
+      - name: catchment_area
+        data_tests:
+          - not_null
+  
+
+  - name: stg_interact_data
+
+    columns:
+      - name: store_id
+        data_tests:
+          - not_null
+          
+      
+      - name: ping_id
+        data_tests: 
+          - not_null
+      
+      - name: device_id
+        data_tests:
+          - not_null
+      
+      - name: timestamp
+        data_tests:
+          - not_null
+      
+      - name: hourly
+        data_tests:
+          - not_null

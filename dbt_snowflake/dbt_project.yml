@@ -36,4 +36,5 @@ models:
 
     mart:
       +materialized: table
+      +schema: MARTS_DATA
 
