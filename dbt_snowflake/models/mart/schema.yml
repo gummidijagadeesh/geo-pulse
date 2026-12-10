@@ -1,0 +1,22 @@
+version: 2
+
+models: 
+  
+  - name: unique_visit_hour
+
+    columns:
+      - name: store_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_interact_data')
+                field: store_id
+      
+      - name: hourly
+        data_tests:
+          - not_null
+
+      - name: unique_visitors
+        data_tests:
+          - not_null
