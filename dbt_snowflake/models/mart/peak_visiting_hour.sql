@@ -13,10 +13,9 @@ peak_hour as (
             THEN 'morning_peak'
 
         WHEN DATE_PART('hour', hourly) >= 17
-         AND DATE_PART('hour', hourly) < 21
+         AND DATE_PART('hour', hourly) <= 23
             THEN 'evening_peak'
 
-        ELSE 'off_peak'
     END AS traffic_period
 FROM hourly_peak
 )
