@@ -49,3 +49,60 @@ models:
                   - morning_peak
                   - evening_peak
                   - off_peak
+
+  - name: device_movement
+    description: "Daily device movement across multiple stores"
+
+    columns:
+      - name: visit_date
+        data_tests:
+          - not_null
+
+      - name: device_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_interact_data')
+                field: device_id
+
+      - name: stores_visited
+        data_tests:
+          - not_null
+
+      - name: first_visit
+        data_tests:
+          - not_null
+
+      - name: last_visit
+        data_tests:
+          - not_null
+
+  - name: mart_cannibalization_daily
+    description: "Daily customer overlap across stores"
+
+    columns:
+      - name: visit_date
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('int_device_store_movement')
+                field: visit_date
+
+      - name: total_devices
+        data_tests:
+          - not_null
+
+      - name: single_store_devices
+        data_tests:
+          - not_null
+
+      - name: multi_store_devices
+        data_tests:
+          - not_null
+
+      - name: cannibalization_pct
+        data_tests:
+          - not_null
